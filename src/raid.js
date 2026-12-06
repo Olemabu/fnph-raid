@@ -123,13 +123,27 @@ function noteHTML(lines){
 }
 function reasonFor(item,text){
   if(item.why&&item.why[text])return item.why[text];
-  return item.type==='q'?'No option-specific explanation is available in this question’s notes. The keyed answer is “'+item.answer+'”; review the accompanying teaching note.':'No option-specific explanation is available in this drill’s notes. Review the complete list and teaching note.';
+  return item.type==='q'?'The source does not give a separate reason for this distractor. Compare it with the correct answer and the teaching explanation below.':'No option-specific explanation is available in this drill’s notes. Review the complete list and teaching note.';
 }
 function qOptions(it){
   const pool=shuffle(it.wrongs).slice(0,3);
   const fill=shuffle(it.room.items.filter(o=>o.type==='q'&&o!==it).map(o=>o.answer)).concat(shuffle(ALL_ANS.filter(a=>a.room!==it.room).map(a=>a.t)));
   for(const a of fill){if(pool.length>=3)break;if(a!==it.answer&&!pool.includes(a))pool.push(a);}
   return shuffle([it.answer].concat(pool));
+}
+function mcqTeaching(item){
+  const usable=lines=>(lines||[]).filter(x=>!/^WACP recall answer key supplied; this import did not include a separate rationale\.?$/i.test(x.trim()));
+  const own=usable(item.note);
+  if(own.length)return{label:'Why this is the correct answer',lines:own,source:item.sourceLabel||''};
+  const concept=usable(item.concept&&item.concept.note);
+  if(concept.length)return{label:'Relevant teaching notes',lines:concept,source:item.sourceLabel||''};
+  const room=usable(item.room&&item.room.note);
+  if(room.length)return{label:'Relevant teaching notes',lines:room,source:item.sourceLabel||''};
+  return{label:'Explanation unavailable in the supplied source',lines:['The keyed answer is shown above, but this source does not include a teaching rationale.'],source:item.sourceLabel||''};
+}
+function mcqTeachingHTML(item){
+  const t=mcqTeaching(item);
+  return '<section class="mcqTeaching"><b>'+esc(t.label)+'</b>'+noteHTML(t.lines)+(t.source?'<small>Source: '+esc(t.source)+'</small>':'')+'</section>';
 }
 function mixQueue(items){
   const qs=shuffle(items.filter(i=>i.type==='q')),ls=shuffle(items.filter(i=>i.type!=='q')),out=[];
@@ -862,12 +876,12 @@ R.deathCard=function(){
   Q('#hurt').classList.remove('on');
   const dm=R.campaignRun?'drill':deathMode,it=R.cur,{picked,opts,found}=R.deadInfo;let body='<p class="cq">'+esc(it.prompt)+'</p>';
   if(it.type==='q'){
-    if(picked)body+='<div class="ans bad"><span class="lbl">You picked</span><b>'+esc(picked)+'</b><span>'+esc(reasonFor(it,picked))+'</span></div>';
+    if(picked)body+='<div class="ans bad"><span class="lbl">You picked</span><b>'+esc(picked)+'</b>'+(it.why&&it.why[picked]?'<span>'+esc(it.why[picked])+'</span>':'')+'</div>';
     else body+='<div class="ans bad"><span class="lbl">Overrun</span><span>The answers reached you before you destroyed the right one.</span></div>';
     body+='<div class="ans good"><span class="lbl">Correct answer</span><b>'+esc(it.answer)+'</b></div>';
-    if(it.note.length)body+='<div class="note">'+noteHTML(it.note)+'</div>';
-    const others=opts.filter(o=>o!==it.answer&&o!==picked);
-    if(others.length)body+='<div class="others"><span class="lbl">The other wrong options</span><ul>'+others.map(o=>'<li><b>'+esc(o)+'</b><span>'+esc(reasonFor(it,o))+'</span></li>').join('')+'</ul></div>';
+    body+=mcqTeachingHTML(it);
+    const others=opts.filter(o=>o!==it.answer&&o!==picked&&it.why&&it.why[o]);
+    if(others.length)body+='<div class="others"><span class="lbl">Why the other options are wrong</span><ul>'+others.map(o=>'<li><b>'+esc(o)+'</b><span>'+esc(it.why[o])+'</span></li>').join('')+'</ul></div>';
   }else{
     if(picked){let why;
       if(it.type==='l'&&it.seq.includes(picked))why='It is on this list, but it is step '+(it.seq.indexOf(picked)+1)+'. You needed step '+(found.length+1)+'.';
