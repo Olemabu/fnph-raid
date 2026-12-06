@@ -3,7 +3,7 @@
 # ">" lines under a station or concept are its briefing (the high-yield summary); under an item they are its teaching note.
 # Q: question = right answer | wrong | wrong (:: why) ... · L: procedure in order = step | step ~~ decoy · S: list in any order = item | item ~~ decoy
 # Modes: race (ambulance run), fps (first-person ward round). Rebuild after edits: build.bat or python build.py.
-# Past MCQ refresh: 144 keyed WACP July 2023 questions from Nebula; newer imported recall prompts without keys are not shootable.
+# Past MCQs: 7 complete NPMCN 2024 recalls (formulated, clearly labelled keys) appear before the 144 keyed WACP July 2023 questions within each relevant topic.
 
 ## Main Gate | Phenomenology & psychopathology
 > Phenomenology & psychopathology. Source: NPMCN - Phenomenology & Psychopathology 2026.pdf. Each run plays one concept: read its summary in the briefing, then answer all of its questions.
@@ -414,6 +414,10 @@ L: Erikson's psychosocial stages = Trust vs mistrust | Autonomy vs shame and dou
 
 ## Car Park | Psychiatric interview
 > Psychiatric interview. Source: NPMCN - PSYCHIATRIC INTERVIEWING - A CLERKSHIP FORMAT.pdf. Each run plays one concept: read its summary in the briefing, then answer all of its questions.
+
+### Past questions · NPMCN March 2024 · Child psychiatry
+Q: Fear of strangers started at what age? = 6 months | 6 weeks :: Stranger anxiety usually emerges in the second half of the first year, not in early infancy. | 1 year :: It may persist or become more obvious at this age, but the usual onset is earlier. | 2 years :: This is later than the typical onset of stranger anxiety.
+> Source: PQ2024 · NPMCN · March · Q102. Formulated key: the recall supplied no answer key. Stranger anxiety commonly begins around 6–9 months.
 
 ### Past questions · Child psychiatry
 Q: A child appears shocked and does not come close when offered help. What is the likely diagnosis? = Reactive Attachment Disorder | Autism Spectrum Disorder | Avoidant Attachment | Anxious Resistant Attachment
@@ -2597,6 +2601,10 @@ Q: Commonest cognitive side effect of ECT = Short-term memory impairment around 
 ## U-Block | Substance use disorders
 > Substance use disorders. Source: PPT Part 1 Revision course.pptx. Each run plays one concept: read its summary in the briefing, then answer all of its questions.
 
+### Past questions · NPMCN March 2024 · Substance use disorders
+Q: A person with alcohol dependence has been abstinent for several years but now reports craving and fears relapse. Which option is most appropriate from this list? = Naltrexone | Disulfiram :: Disulfiram is an aversive deterrent option for selected patients, not the best listed option for reducing craving. | Metronidazole :: Metronidazole is an antibiotic, not a relapse-prevention medicine for alcohol dependence. | Carbamazepine :: Carbamazepine may be used in selected withdrawal contexts; it is not the standard listed relapse-prevention choice here.
+> Source: PQ2024 · NPMCN · March · Q93. Formulated key: the recall supplied no answer key. Naltrexone can reduce heavy drinking and support relapse prevention alongside psychosocial treatment.
+
 ### Past questions · Substance use disorders
 Q: Methamphetamine has the most affinity to which vesicles? = Dopamine vesicles | Serotonin vesicles | NMDA vesicles | GABA vesicles
 > Source: PQ2023 · WACP · July
@@ -3786,6 +3794,18 @@ Q: The Beers criteria list: = Potentially inappropriate medications in older adu
 
 ## South Ward | Neurology I
 > Neurology I. Source: 2026 Psychiatry Update Course _ Neurology 1 _ Rufus Akinyemi.pdf. Each run plays one concept: read its summary in the briefing, then answer all of its questions.
+
+### Past questions · NPMCN September 2024 · Neurology I
+Q: Which of these is the least likely site for haemorrhagic stroke? = Septum pellucidum | Thalamus :: The thalamus is a common site of intracerebral haemorrhage. | Basal ganglia :: The basal ganglia are a common site of intracerebral haemorrhage. | Pons :: The pons is a recognised site of intracerebral haemorrhage.
+> Source: PQ2024 · NPMCN · September · Q23. Formulated key: the recall supplied no answer key. The source spells this “Septum Pelucidum”; corrected here. The septum pellucidum is not a typical hypertensive haemorrhage site.
+Q: Which is not a mechanism of haemorrhagic transformation of an ischaemic infarct? = Rupture of an aneurysm | Neovascularisation around the infarct :: Fragile new vessels can contribute to bleeding into infarcted tissue. | Breakdown of the blood–brain barrier | Collateral blood supply :: Reperfusion through collateral vessels can contribute to haemorrhagic transformation.
+> Source: PQ2024 · NPMCN · September · Q69. Formulated key: the recall supplied no answer key. Haemorrhagic transformation is bleeding into infarcted tissue, often with reperfusion and blood–brain barrier disruption; aneurysm rupture is a separate cause of intracranial haemorrhage.
+Q: Among these options, what is a commonly used antipsychotic choice for psychosis in Parkinson's disease when an antipsychotic is necessary? = Quetiapine | Olanzapine :: Olanzapine can worsen motor symptoms and is not recommended for Parkinson's disease psychosis. | Risperidone :: Its dopamine blockade can aggravate parkinsonism. | Aripiprazole :: It can worsen motor symptoms and is not the preferred option here.
+> Source: PQ2024 · NPMCN · September · Q30. Formulated key: the recall supplied no answer key. First assess reversible causes and Parkinson's medicines; quetiapine may be considered when there is no cognitive impairment. NICE NG71 advises specialist input and notes that antipsychotics can worsen motor features.
+
+### Past questions · NPMCN March 2024 · Neurology I
+Q: Which of the following is not a common source of brain metastases? = Liver | Lung :: Lung cancer is one of the most common sources of brain metastases. | Melanoma :: Melanoma has a substantial propensity to metastasise to the brain. | Breast :: Breast cancer is a common source of brain metastases.
+> Source: PQ2024 · NPMCN · March · Q17. Formulated key: the recall supplied no answer key. The recall contained an OCR typo; “ffn” was corrected to “following”. Lung, breast, and melanoma are classic common sources; liver is less common.
 
 ### Past questions · Neurology I
 Q: Which antibodies/antigens are implicated in autoimmune encephalitis with limbic hyperactivity, hyponatremia, and psychiatric symptoms? = NMDA | AQP4 | GABA-A | GABA-B
@@ -5956,6 +5976,10 @@ Q: The Yaba lunatic asylum in Lagos opened in: = 1907 | 1847 | 1954 | 1979 | 191
 
 ## Records Office | Basic statistics
 > Basic statistics. Source: Basic statistics 1 & 2_NPMCNFac Psych_Revision Course 2026_OGUNWALE.pptx. Each run plays one concept: read its summary in the briefing, then answer all of its questions.
+
+### Past questions · NPMCN March 2024 · Basic statistics
+Q: A trial reports an odds ratio of 0.78 (95% CI 0.66–0.93) for metabolic syndrome with olanzapine versus placebo. Which interpretation is correct? = The odds are 22% lower with olanzapine; the confidence interval corresponds to about 34% to 7% lower odds, and the result is statistically significant. | The odds are 22% lower, but the result is not significant because the confidence interval excludes 1. :: Excluding 1 indicates statistical significance at the corresponding 5% level. | The odds are 34% lower, with a confidence interval from 22% to 7% lower; significant. :: The point estimate 0.78 represents 22% lower odds; 34% and 7% come from the confidence limits. | The odds are 34% lower, with a confidence interval from 22% to 7% lower; not significant. :: The point estimate is 22% lower, and the interval excludes the null value 1.
+> Source: PQ2024 · NPMCN · March · Q16. Formulated key: the recall supplied no answer key. OR 0.78 means 22% lower odds; CI 0.66–0.93 maps to 34%–7% lower odds and excludes 1. The source prints “0.78%”; interpreted as OR 0.78.
 
 ### Past questions · Basic statistics
 Q: In the CATIE trial, what percentage of patients have metabolic syndrome? = 11-20% | 41-50% | 31-40% | 21-30%

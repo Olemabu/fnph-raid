@@ -4,7 +4,7 @@ Read this first if you are an AI picking up this project (Antigravity, Codex, Cl
 
 ## Current state (14 Nov 2026)
 
-FNPH Raid no longer contains OSCE station content, OSCE-specific gameplay, or the Nebula daily OSCE sync path. The single question-to-game tool accepts essay/general study packs only. Existing OSCE progress records in local/central saves were left untouched, but Raid does not load or expose them. Ordinary syllabus questions, the 144 keyed WACP past MCQs, and other non-OSCE content remain. Older notes below are historical; do not restore those removed features.
+FNPH Raid no longer contains OSCE station content, OSCE-specific gameplay, or the Nebula daily OSCE sync path. The single question-to-game tool accepts essay/general study packs only. Existing OSCE progress records in local/central saves were left untouched, but Raid does not load or expose them. Ordinary syllabus questions, 144 keyed WACP 2023 past MCQs, and 7 complete NPMCN 2024 past MCQs (with clearly labelled formulated keys) remain. Within relevant topics, the 2024 concepts appear before the 2023 concepts. Older notes below are historical; do not restore those removed features.
 
 ## 0. Ground rules
 
