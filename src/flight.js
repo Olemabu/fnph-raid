@@ -121,6 +121,30 @@ R.renderMap=function(){if(!enabled())return map();
  // A faint navigation corridor supplies scale; its path changes with the field.
  c.strokeStyle=region%2?'#e5e2bd66':'#b6e0e277';c.lineWidth=sets%3===1?14:7;c.beginPath();
  for(let y=horizon;y<h+30;y+=18){const x=w*(region===2?.56:.67)+Math.sin((y-travel)*.003+sets)*w*.09;if(y===horizon)c.moveTo(x,y);else c.lineTo(x,y);}c.stroke();
+ // A perspective ground grid rushes from the horizon toward the cockpit.
+ // The widening, accelerating bands add a clear sense of forward flight beneath the answer formation.
+ const vanishX=w*(region===2?.56:.5),groundH=h-horizon,phase=(travel/1850)%1;
+ c.save();c.beginPath();c.rect(0,horizon,w,groundH);c.clip();
+ c.strokeStyle=region%2?'#e8e4cb':'#c4e0d9';c.lineWidth=1;
+ for(let lane=-7;lane<=7;lane++){
+  const bottomX=vanishX+lane*w*.105;
+  c.globalAlpha=.075+Math.min(1,Math.abs(lane)/7)*.055;
+  c.beginPath();c.moveTo(vanishX+lane*2,horizon);c.lineTo(bottomX,h);c.stroke();
+ }
+ for(let band=0;band<14;band++){
+  const depth=(band/14+phase)%1,y=horizon+depth*depth*groundH;
+  const alpha=.045+depth*.17;c.globalAlpha=alpha;c.lineWidth=depth>.78?1.5:1;
+  c.beginPath();c.moveTo(0,y);c.quadraticCurveTo(vanishX,horizon+(y-horizon)*.83,w,y);c.stroke();
+ }
+ // Close terrain streaks move faster and stretch toward the lower edge.
+ for(let streak=0;streak<24;streak++){
+  const seed=(streak*0.61803398875+phase*1.7)%1,depth=.38+seed*.62;
+  const y=horizon+depth*depth*groundH,x=vanishX+Math.sin(streak*12.31+region)*depth*w*.62;
+  const length=8+depth*depth*(h*.24),spread=2+depth*depth*7;
+  c.globalAlpha=.05+depth*.18;c.lineWidth=.7+depth*1.2;
+  c.beginPath();c.moveTo(x-spread,y-length*.25);c.lineTo(x+spread,y+length);c.stroke();
+ }
+ c.restore();c.globalAlpha=1;
  // Cloud banks have their own slow drift, separate from the landscape.
  c.fillStyle='#f1f5ef';c.globalAlpha=.14;for(let i=0;i<7;i++){
   const cy=((i*173+travel*.38)%(h+220))-110,cx=(i*277+region*61+Math.sin(travel*.001+i)*30)%w;

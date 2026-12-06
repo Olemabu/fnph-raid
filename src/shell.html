@@ -395,6 +395,13 @@ html[data-theme=light] #homeOptions{background:#fffdf7;color:#203746}
 #play.sideControls #qbar{top:max(6px,env(safe-area-inset-top,0px));left:calc(var(--rail-left) + 8px);transform:none;width:calc(100% - var(--rail-left) - var(--rail-right) - 16px);min-width:0;padding:7px 10px}
 #play.sideControls #qText{font-size:clamp(12px,2.4vh,17px);line-height:1.25}
 #play.sideControls #qChip{font-size:8px}
+#play.sideControls.flightQuestionOnly #qbar{gap:0;padding:6px 10px}
+#play.sideControls.flightQuestionOnly #qChip,
+#play.sideControls.flightQuestionOnly #qSource,
+#play.sideControls.flightQuestionOnly #qRunTopic,
+#play.sideControls.flightQuestionOnly #qChain,
+#play.sideControls.flightQuestionOnly .eta{display:none!important}
+#play.sideControls.flightQuestionOnly #qText{margin:0}
 #play.sideControls .gbar{display:none}
 html[data-theme=light] #play.sideControls .touchLeft,html[data-theme=light] #play.sideControls .touchRight{background:linear-gradient(90deg,#e1e7e1,#eef0e8);--rail-ink:#243e49;--rail-muted:#5d7680;box-shadow:inset 0 0 25px #71877e12}
 @media(max-height:340px){#play.sideControls #hTopic{display:none}#play.sideControls .touchRight:before{top:16px}#play.sideControls .hud{padding-top:9px!important}#play.sideControls .stn{gap:2px}}

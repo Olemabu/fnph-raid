@@ -5769,7 +5769,7 @@ Q: The 1487 text used to identify and persecute witches was: = Malleus Maleficar
 > Malleus Maleficarum (The Hammer of Witches).
 Q: Johann Weyer (1563) argued that many people accused of witchcraft were: = Mentally ill | Truly possessed | Criminals | Heretics | Malingering
 > De praestigiis daemonum — they were mentally ill; Weyer is sometimes called the father of modern psychiatry.
-Q: 'The Anatomy of Melancholy' (1621) was written by: = Robert Burton | Thomas Willis | William Harvey | Thomas Sydenham | John Locke
+Q: 'The Anatomy of Melancholy' (1621) was written by: = Robert Burton | Thomas Willis :: Willis is a strong distractor because he was a contemporary English physician, but his best-known neuroanatomical work, Cerebri Anatome, was published in 1664; it is a different author and a later brain-anatomy text. | William Harvey :: Harvey is associated with the circulation of blood and published De Motu Cordis in 1628, seven years after Burton's book; he did not write The Anatomy of Melancholy. | Thomas Sydenham :: Sydenham was a physician known for clinical observation, but he was born in 1624, three years after the book's 1621 publication. | John Locke :: Locke was born in 1632, eleven years after publication, and is chiefly remembered as a philosopher; he could not have authored the 1621 book.
 > Robert Burton, 1621.
 Q: Early hospitals with wards for the mentally ill in the medieval period were found in: = Baghdad and Cairo | London only | New York | Lagos | Tokyo
 > The Islamic world — Baghdad, Cairo, Damascus — built early hospitals (bimaristans).

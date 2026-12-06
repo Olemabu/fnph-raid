@@ -774,7 +774,7 @@ function setupWave(){
   if(R.modeName()==='race'&&R.raceStart){$.carriers.length=0;R.raceStart(R.wave);}
   if(R.modeName()==='stealth'&&R.stealthStart){$.carriers.length=0;R.stealthStart(R.wave);}
   if(R.modeName()==='fps'&&R.fpsStart){$.carriers.length=0;R.fpsStart(R.wave);}
-  Q('#qbar').hidden=false;Q('#qChip').textContent=chip;Q('#qChip').className='chip';const source=Q('#qSource');if(source){source.textContent=it.sourceLabel||'';source.hidden=!it.sourceLabel;}Q('#qText').textContent=it.cues?it.prompt.replace(': the phases of the station, in order','')+' · '+it.cues[it.found.length]+' ('+(it.found.length+1)+'/'+it.seq.length+'): choose the action':it.prompt+(it.type==='l'&&Object.keys(it.clues||{}).length?' · '+it.seq[it.found.length][0].toUpperCase()+' ('+(it.found.length+1)+'/'+it.seq.length+'): choose its meaning':'');
+  Q('#qbar').hidden=false;Q('#play').classList.toggle('flightQuestionOnly',!!(R.flight&&R.flight.enabled()));Q('#qChip').textContent=chip;Q('#qChip').className='chip';const source=Q('#qSource');if(source){source.textContent=it.sourceLabel||'';source.hidden=!it.sourceLabel;}Q('#qText').textContent=it.cues?it.prompt.replace(': the phases of the station, in order','')+' · '+it.cues[it.found.length]+' ('+(it.found.length+1)+'/'+it.seq.length+'): choose the action':it.prompt+(it.type==='l'&&Object.keys(it.clues||{}).length?' · '+it.seq[it.found.length][0].toUpperCase()+' ('+(it.found.length+1)+'/'+it.seq.length+'): choose its meaning':'');
   Q('#qChain').innerHTML=it.type!=='q'&&it.found.length?it.found.map(x=>'<span>'+esc(x)+'</span>').join(''):'';
   R.phase='fight';
   if(R.modeName()==='stealth'){R.wave.chip='Infiltrate and hack the correct terminal';if(R.phase==='fight')Q('#qChip').textContent=R.wave.chip;}
