@@ -1,4 +1,4 @@
-const VERSION='77b8dde2a14462e9',CACHE='fnphraid-offline-'+VERSION;
+const VERSION='ae82b8537f653b6e',CACHE='fnphraid-offline-'+VERSION;
 const ROOT=new URL('./',self.location),GAME=new URL('fnph-raid.html',ROOT).href;
 const FILES=['fnph-raid.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{

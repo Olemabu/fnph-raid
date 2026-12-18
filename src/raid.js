@@ -1555,7 +1555,7 @@ R.applyProgress=function(states){
  store.set('stats',stats);
  if(!R.active&&R.campaign){R.campaign.render();if(!Q('#warRoom').hidden)R.campaign.renderWarMap();}
 };
-R.dismissCard=()=>closeCard(true);R.beginCombat=()=>{openBriefing();cardReadyAt=0;closeCard();};R.isMastered=mastered;R.loadout=()=>ARSENAL[arsenalTier()];R.showScreen=showScreen;R.deckRooms=()=>deck.rooms;R.itemStats=()=>stats;R.showCard=card;R.openBriefing=openBriefing;R.toHome=quitToHome;
+R.dismissCard=()=>closeCard(true);R.beginCombat=()=>{openBriefing();cardReadyAt=0;closeCard();};R.isMastered=mastered;R.gradeItem=grade;R.loadout=()=>ARSENAL[arsenalTier()];R.showScreen=showScreen;R.deckRooms=()=>deck.rooms;R.itemStats=()=>stats;R.showCard=card;R.openBriefing=openBriefing;R.toHome=quitToHome;
 /* ================= Boot ================= */
 function boot(){
   $.init();buildMap();renderHome();if(!R.active)showScreen('home');

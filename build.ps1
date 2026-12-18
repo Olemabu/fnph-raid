@@ -19,7 +19,7 @@ $parts.Add('<script>var $ = {};var gameStyle=document.createElement("style");gam
 $parts.Add('<script>window.FNPH_DECK='+$deckJson+';</script>')
 $parts.Add("<script>(function(){`n"+(J 'vendor/radius-raid/jsfxr.js')+"`nwindow.jsfxr=jsfxr;})();</script>")
 $parts.Add('<script>'+(J 'src/mapgeo.js')+'</script>')
-$order=@('vendor/radius-raid/util.js','src/storage.js','vendor/radius-raid/definitions.js','vendor/radius-raid/text.js','src/hero.js','vendor/radius-raid/enemy.js','src/bullet.js','vendor/radius-raid/explosion.js','src/powerup.js','vendor/radius-raid/particle.js','vendor/radius-raid/particleemitter.js','vendor/radius-raid/textpop.js','vendor/radius-raid/levelpop.js','src/core.js','src/progress-core.js','src/progress-sync.js','src/progress-map.js','src/raid.js','src/mecha.js','src/campaign.js','src/operations.js','src/mode-orbs.js','src/mobile.js','src/study-kit.js','src/study.js','src/flight.js','src/app.js','src/home-menu.js','src/progress-bridge.js','src/scroll-options.js','src/timetable-data.js','src/timetable.js')
+$order=@('vendor/radius-raid/util.js','src/storage.js','vendor/radius-raid/definitions.js','vendor/radius-raid/text.js','src/hero.js','vendor/radius-raid/enemy.js','src/bullet.js','vendor/radius-raid/explosion.js','src/powerup.js','vendor/radius-raid/particle.js','vendor/radius-raid/particleemitter.js','vendor/radius-raid/textpop.js','vendor/radius-raid/levelpop.js','src/core.js','src/progress-core.js','src/progress-sync.js','src/progress-map.js','src/raid.js','src/mecha.js','src/campaign.js','src/operations.js','src/mode-orbs.js','src/mobile.js','src/study-kit.js','src/study.js','src/flight.js','src/app.js','src/home-menu.js','src/rift-launch.js','src/progress-bridge.js','src/scroll-options.js','src/timetable-data.js','src/timetable.js')
 foreach($file in $order){$parts.Add('<script>'+(J $file)+"`n</script>")}
 $parts.Add('<script>window.FNPHBoot.finish();</script>')
 $runtime=($parts | ForEach-Object {$_.Substring(8,$_.Length-17)}) -join "`n;`n"
@@ -30,9 +30,15 @@ $gzip.Write($bytes,0,$bytes.Length);$gzip.Dispose()
 $payload=[Convert]::ToBase64String($memory.ToArray());$memory.Dispose()
 $early='<script>'+(J 'src/theme.js')+'</script><script>'+(J 'src/startup.js')+'</script>'
 $head='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'+(J 'src/boot-shell.html')
-$bundle=$images+'<script type="application/octet-stream" id="fnphPayload">'+$payload+'</script><script>'+(J 'src/unpack.js')+'</script>'
+# The Rift Road (three.js and the 20 worlds) rides along compressed; src/rift-launch.js unpacks it only when opened.
+$riftBytes=$utf8.GetBytes((J 'src/rift/rift.bundle.js'))
+$riftMemory=[System.IO.MemoryStream]::new()
+$riftGzip=[System.IO.Compression.GZipStream]::new($riftMemory,[System.IO.Compression.CompressionLevel]::Optimal,$true)
+$riftGzip.Write($riftBytes,0,$riftBytes.Length);$riftGzip.Dispose()
+$rift='<script type="application/octet-stream" id="fnphRiftPayload">'+[Convert]::ToBase64String($riftMemory.ToArray())+'</script>';$riftMemory.Dispose()
+$bundle=$images+$rift+'<script type="application/octet-stream" id="fnphPayload">'+$payload+'</script><script>'+(J 'src/unpack.js')+'</script>'
 $html='<!doctype html><html lang="en"><head>'+$head+(J 'src/pwa/head.html')+'</head><body>'+$early+$shell.Replace('/*__SCRIPTS__*/',$bundle)+'</body></html>'
-$direct=$images+'<script>window.FNPHBoot.stage("Starting the offline game...","All artwork, questions and sound are inside this file.",70);</script><script>'+$runtime+'</script>'
+$direct=$images+$rift+'<script>window.FNPHBoot.stage("Starting the offline game...","All artwork, questions and sound are inside this file.",70);</script><script>'+$runtime+'</script>'
 $offline='<!doctype html><html lang="en"><head>'+$head+'</head><body><script>window.FNPH_OFFLINE_EDITION=true;</script>'+$early+$shell.Replace('/*__SCRIPTS__*/',$direct)+'</body></html>'
 $dist=Join-Path $here 'dist';[System.IO.Directory]::CreateDirectory($dist) | Out-Null
 [System.IO.File]::WriteAllText((Join-Path $dist 'fnph-raid.html'),$html,$utf8)
