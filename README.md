@@ -23,6 +23,7 @@ Rebuild after every change. The game is a single HTML file with no server or int
 | `src/mapgeo.js` | The FNPH map: roads, buildings, the 13 station positions (`SLOTS`) | Moving or adding stations |
 | `src/shell.html` | Page layout and all CSS: home screen, HUD, cards, study and edit screens | Look and layout |
 | `vendor/radius-raid/` | Untouched original Radius Raid files plus its MIT licence | Normally never |
+| `src/rift/` | **Rift Road**: the walking 3D journey through 20 worlds, one topic per world. Built into `src/rift/rift.bundle.js` by `node tools/build-rift.mjs` | Changing the journey mode |
 | `build.py` | Joins everything into `dist/fnph-raid.html` | Rarely |
 
 Load order matters, so it is fixed in `build.py`. The global `$` is the engine namespace. Game logic is in the `R` object inside `raid.js` (`R.start`, `setupWave`, `R.carrierDown`, `R.die`, `stationCleared`, `R.pollPad`).
