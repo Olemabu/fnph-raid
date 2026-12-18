@@ -53,24 +53,16 @@ export function loadWorld(renderer, stop, { phone, W, H, seed }) {
   const side = new THREE.Vector3(Math.cos(yaw), 0, Math.sin(yaw));
   const groundAt = (x, z) => stop.world === 'title' ? 0 : ground ? ground(x, z) : start.y - 1.7;
 
-  // The loop path: an ellipse that leaves the start heading forward, swings out to one side and comes back,
-  // so a world can hold as many waves as its topic needs without walking off the edge of the scene.
-  // Hyperspace is a straight run. Arc length is tabulated so the walking speed stays even.
+  // The road: you always walk toward the panorama's front, weaving gently left and right. When you reach the end of
+  // the stretch the scene was built for, a short blink (main.js) carries you back to its start and you walk on.
+  // (Dec 18: the old loop path swung the view right round after two or three waves, so the fight ended up in front of
+  // the back of the panorama, and Nelson found the turn confusing.) Hyperspace is a straight run.
   const a = stop.loop?.[0] ?? 15, b = stop.loop?.[1] ?? 4;
-  const N = 512, table = new Float32Array(N + 1);
-  const ell = th => [a * Math.sin(th), b * (1 - Math.cos(th))];
-  for (let i = 1; i <= N; i++) { const [f0, l0] = ell((i - 1) / N * Math.PI * 2), [f1, l1] = ell(i / N * Math.PI * 2); table[i] = table[i - 1] + Math.hypot(f1 - f0, l1 - l0); }
-  const per = table[N];
-  const thetaAt = s => {
-    s = ((s % per) + per) % per; let lo = 0, hi = N;
-    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (table[m] < s) lo = m; else hi = m; }
-    const k = (s - table[lo]) / Math.max(table[hi] - table[lo], 1e-6);
-    return (lo + k) / N * Math.PI * 2;
-  };
+  const L = stop.transit ? Infinity : a, sway = b * 0.2, k2 = Math.PI * 2 / a;
   const local = s => {
     if (stop.transit) return { f: s, l: 0, h: 0 };
-    const th = thetaAt(s), [f, l] = ell(th);
-    return { f, l, h: Math.atan2(b * Math.sin(th), a * Math.cos(th)) };
+    const f = ((s % L) + L) % L;
+    return { f, l: sway * Math.sin(f * k2), h: Math.atan(sway * k2 * Math.cos(f * k2)) };
   };
   const posAt = s => {
     const { f, l } = local(s);
@@ -97,7 +89,7 @@ export function loadWorld(renderer, stop, { phone, W, H, seed }) {
   rt.depthTexture = new THREE.DepthTexture(W, H); rt.depthTexture.type = THREE.UnsignedIntType;
   if (stop.world === 'title') P.scene.traverse(o => { if (o.name === 'bulwark') P._mech = o; });
   const ctx = { scene: P.scene, quality: phone ? 'phone' : 'high', embers, R: rand(seed), player: start.clone(), fwd: fwd.clone(), time: 0 };
-  return { stop, P, cam, rt, env, start, fwd, side, yaw, pitch, posAt, headingAt, groundAt, ctx, gun, muzzle, tracers, embers, blood, flashLight,
+  return { stop, P, cam, rt, env, start, fwd, side, yaw, pitch, posAt, loopL: L, headingAt, groundAt, ctx, gun, muzzle, tracers, embers, blood, flashLight,
     s: 0, v: 0, heading: yaw, aimYaw: 0, aimPitch: 0, spin: 0, recoil: 0, lastShot: -9, shake: 0, target: null, bursts: [], wave: null,
     exposure: P.exposure ?? 1, bloom: P.bloom || { strength: 0.35, radius: 0.5, threshold: 1.2 }, near: cam.near, far: cam.far };
 }
