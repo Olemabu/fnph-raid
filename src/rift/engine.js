@@ -87,6 +87,7 @@ export function loadWorld(renderer, stop, { phone, W, H, seed }) {
   if (P.bgScene) { const pm = new THREE.PMREMGenerator(renderer); env = pm.fromScene(P.bgScene, 0, 0.1, 5000).texture; pm.dispose(); }
   else if (P.scene.environment) env = P.scene.environment;
   const embers = new Embers(); P.scene.add(embers.points);
+  const blood = new Embers(400, { blood: true }); blood.u.uG.value = -7; P.scene.add(blood.points);
   const tracers = new Tracers(24, stop.mode === 'sub' ? new THREE.Color(3, 6, 8) : new THREE.Color(9, 5, 1.6)); P.scene.add(tracers.group);
   let gun = null;
   if (stop.mode !== 'sub') { gun = cannonView(env); cam.add(gun.root); }
@@ -96,7 +97,7 @@ export function loadWorld(renderer, stop, { phone, W, H, seed }) {
   rt.depthTexture = new THREE.DepthTexture(W, H); rt.depthTexture.type = THREE.UnsignedIntType;
   if (stop.world === 'title') P.scene.traverse(o => { if (o.name === 'bulwark') P._mech = o; });
   const ctx = { scene: P.scene, quality: phone ? 'phone' : 'high', embers, R: rand(seed), player: start.clone(), fwd: fwd.clone(), time: 0 };
-  return { stop, P, cam, rt, env, start, fwd, side, yaw, pitch, posAt, headingAt, groundAt, ctx, gun, muzzle, tracers, embers, flashLight,
+  return { stop, P, cam, rt, env, start, fwd, side, yaw, pitch, posAt, headingAt, groundAt, ctx, gun, muzzle, tracers, embers, blood, flashLight,
     s: 0, v: 0, heading: yaw, aimYaw: 0, aimPitch: 0, spin: 0, recoil: 0, lastShot: -9, shake: 0, target: null, bursts: [], wave: null,
     exposure: P.exposure ?? 1, bloom: P.bloom || { strength: 0.35, radius: 0.5, threshold: 1.2 }, near: cam.near, far: cam.far };
 }
@@ -147,10 +148,27 @@ export function fireAt(world, u, t) {
   world.bursts.push({ u, t0: t, kill, h1: 0, h2: 0, done: 0 });
   world.target = u;
 }
+// a burst that kills exactly the enemy you shot (a drone riding with a squad leader, say), whatever its hit count
+export function fireKill(world, u, t) {
+  u.dead = true;
+  world.bursts.push({ u, t0: t, kill: true, h1: 0, h2: 0, done: 0 });
+  world.target = u;
+}
+// a wrong answer: the burst hits the enemy you chose, it shrugs it off and lives
+export function fireMiss(world, u, t) {
+  world.bursts.push({ u, t0: t, kill: false, miss: true, h1: 0, h2: 0, done: 0 });
+  world.target = u;
+}
+// blood: a short crimson spray on the enemy that was hit, bigger on the kill, gone in under a second
+function splat(world, p, t, big) {
+  const R = world.ctx.R;
+  world.blood.burst(p, t, { n: big ? 44 : 16, color: [0.55, 0.02, 0.03], speed: big ? 3.0 : 1.7, size: big ? 0.16 : 0.11, up: 0.6, R });
+  world.blood.burst(p, t, { n: big ? 12 : 5, color: [0.3, 0.0, 0.01], speed: big ? 1.4 : 0.9, size: big ? 0.26 : 0.18, up: 0.2, R });
+}
 
 // ---------- advance a world by dt and pose its camera ----------
 const _v = new THREE.Vector3();
-export function step(world, t, dt, { speed = 0, pitchOverride = null, intro = -1 } = {}) {
+export function step(world, t, dt, { speed = 0, pitchOverride = null, intro = -1, aim = null } = {}) {
   const { stop, cam, ctx } = world;
   world.v += (speed - world.v) * Math.min(dt * 2.2, 1);
   world.s += world.v * dt;
@@ -165,11 +183,13 @@ export function step(world, t, dt, { speed = 0, pitchOverride = null, intro = -1
   if (stop.mode === 'sub' || stop.mode === 'float') pos.y += Math.sin(t * 0.9) * 0.08;
   cam.position.copy(pos);
   ctx.player.copy(pos); ctx.time = t; ctx.fwd.set(Math.sin(world.heading), 0, -Math.cos(world.heading));
-  // aim: turn toward the enemy you're answering, ease back to the path otherwise
-  const tgt = world.bursts.find(b => !b.done)?.u || (world.wave ? currentTarget(world) : null);
-  let wantY = 0, wantP = 0;
-  if (tgt) { const d = tgt.pos().sub(pos); wantY = Math.atan2(d.x, -d.z) - world.heading; wantY = Math.atan2(Math.sin(wantY), Math.cos(wantY)); wantP = Math.atan2(d.y, Math.hypot(d.x, d.z)) - world.pitch; wantY = THREE.MathUtils.clamp(wantY, -0.6, 0.6); wantP = THREE.MathUtils.clamp(wantP, -0.35, 0.45); }
-  world.aimYaw += (wantY - world.aimYaw) * Math.min(dt * 4, 1); world.aimPitch += (wantP - world.aimPitch) * Math.min(dt * 4, 1);
+  // aim: the player's own aim during a fight (main.js passes it in); otherwise turn toward the enemy being hit,
+  // and ease back to the path when nothing is happening
+  const tgt = aim ? null : world.bursts.find(b => !b.done)?.u || null;
+  let wantY = 0, wantP = 0, aimRate = 4;
+  if (aim) { wantY = aim.yaw; wantP = aim.pitch; aimRate = 14; }
+  else if (tgt) { const d = tgt.pos().sub(pos); wantY = Math.atan2(d.x, -d.z) - world.heading; wantY = Math.atan2(Math.sin(wantY), Math.cos(wantY)); wantP = Math.atan2(d.y, Math.hypot(d.x, d.z)) - world.pitch; wantY = THREE.MathUtils.clamp(wantY, -0.6, 0.6); wantP = THREE.MathUtils.clamp(wantP, -0.35, 0.45); }
+  world.aimYaw += (wantY - world.aimYaw) * Math.min(dt * aimRate, 1); world.aimPitch += (wantP - world.aimPitch) * Math.min(dt * aimRate, 1);
   world.shake = Math.max(0, world.shake - dt * 2.5);
   const sh = world.shake * world.shake, jx = (Math.random() - 0.5) * 0.05 * sh, jy = (Math.random() - 0.5) * 0.05 * sh;
   const pitch = (pitchOverride ?? world.pitch) + world.aimPitch;
@@ -187,8 +207,8 @@ export function step(world, t, dt, { speed = 0, pitchOverride = null, intro = -1
   for (const b of world.bursts) {
     if (b.done) continue;
     const age = t - b.t0; firing = true; live = b;
-    if (!b.h1 && age >= 0.12) { b.h1 = 1; b.u.hit(t); }
-    if (!b.h2 && age >= 0.26) { b.h2 = 1; if (b.kill) b.u.hit(t); }
+    if (!b.h1 && age >= 0.12) { b.h1 = 1; b.u.hit(t); if (!b.miss) splat(world, b.u.pos(), t, false); }
+    if (!b.h2 && age >= 0.26) { b.h2 = 1; if (b.kill) { b.u.hit(t); splat(world, b.u.pos(), t, true); } }
     if (age >= 0.42) {
       b.done = 1;
       if (b.kill) { b.u.kill(t); b.u.alive = false; for (const x of b.u.extra || []) { x.kill(t); x.alive = false; } }
@@ -215,6 +235,7 @@ export function step(world, t, dt, { speed = 0, pitchOverride = null, intro = -1
   world.flashLight.intensity = flick ? 30 : 0;
   world.tracers.update(t);
   world.embers.u.uT.value = t; world.embers.u.uScale.value = world.rt.height * 0.9;
+  world.blood.u.uT.value = t; world.blood.u.uScale.value = world.rt.height * 0.9;
   if (world.wave) for (const s of world.wave.squads) s.update(dt, t);
   if (world.P.update) world.P.update(t + 4);
   return firing;

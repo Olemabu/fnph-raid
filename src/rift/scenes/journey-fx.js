@@ -13,7 +13,7 @@ export const ENEMY_SCALE = 0.75;   // Nelson, Dec 16: enemies a quarter smaller
 
 // ---------- embers: one Points draw for every burst in a world ----------
 export class Embers {
-  constructor(max = 1200) {
+  constructor(max = 1200, { blood = false } = {}) {
     this.max = max; this.next = 0;
     const g = new THREE.BufferGeometry();
     this.p0 = new Float32Array(max * 3); this.v = new Float32Array(max * 3); this.born = new Float32Array(max).fill(-99); this.col = new Float32Array(max * 3); this.size = new Float32Array(max);
@@ -24,16 +24,19 @@ export class Embers {
     g.setAttribute('aSize', new THREE.BufferAttribute(this.size, 1));
     this.u = { uT: { value: 0 }, uScale: { value: 400 }, uG: { value: -3.5 } };
     const m = new THREE.ShaderMaterial({
-      uniforms: this.u, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: this.u, transparent: true, depthWrite: false, blending: blood ? THREE.NormalBlending : THREE.AdditiveBlending,
       vertexShader: `attribute vec3 aVel, aCol; attribute float aBorn, aSize; uniform float uT, uScale, uG; varying vec3 vC; varying float vA;
         void main(){ float age = uT - aBorn; float life = 1.1;
           vec3 p = position + aVel * age * (1.0 - 0.35 * age) + vec3(0.0, 0.5 * uG * age * age, 0.0);
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
           float k = clamp(age / life, 0.0, 1.0);
           vA = (age < 0.0 || age > life) ? 0.0 : (1.0 - k) * (1.0 - k);
-          vC = aCol * (1.0 + 3.0 * (1.0 - k));
+          vC = ${blood ? 'aCol' : 'aCol * (1.0 + 3.0 * (1.0 - k))'};
           gl_PointSize = vA > 0.0 ? aSize * uScale / -mv.z : 0.0; gl_Position = projectionMatrix * mv; }`,
-      fragmentShader: `varying vec3 vC; varying float vA; void main(){ vec2 d = gl_PointCoord - 0.5; float r = dot(d, d) * 4.0; if (r > 1.0) discard; gl_FragColor = vec4(vC * vA * (1.0 - r), 1.0); }`,
+      fragmentShader: blood
+        // blood is opaque-ish and dark, not a glow: it reads against bright skies as well as dark ones
+        ? `varying vec3 vC; varying float vA; void main(){ vec2 d = gl_PointCoord - 0.5; float r = dot(d, d) * 4.0; if (r > 1.0) discard; gl_FragColor = vec4(vC, min(1.0, vA * 1.6) * (1.0 - r * r)); }`
+        : `varying vec3 vC; varying float vA; void main(){ vec2 d = gl_PointCoord - 0.5; float r = dot(d, d) * 4.0; if (r > 1.0) discard; gl_FragColor = vec4(vC * vA * (1.0 - r), 1.0); }`,
     });
     this.points = new THREE.Points(g, m); this.points.frustumCulled = false; this.g = g;
   }
